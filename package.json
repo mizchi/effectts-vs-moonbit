@@ -1,0 +1,18 @@
+{
+  "name": "effectts-vs-moonbit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "moon test && pnpm run test:effect",
+    "test:effect": "tsx --test examples/effect/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "effect": "3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3"
+  }
+}
