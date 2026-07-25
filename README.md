@@ -11,7 +11,9 @@
 
 ただし、これは「MoonBit が Effect の完全な代替」という意味ではない。Effect の値はエラーだけでなく、遅延実行、キャンセル、並行実行、リトライ、リソースのスコープ、テスト用のランタイムも表す。MoonBit の `raise` が直接置き換えるのは、そのうち**チェック可能な失敗の伝播**である。
 
-`map`、`catchTag`、`forEach`、`Context` / `Layer`、リソース管理、並行性、timeout、retry、Stream、Schema ごとの対応は [EffectTS → MoonBit パターン集](PATTERNS.md) にまとめている。
+`map`、`catchTag`、`forEach`、`Context` / `Layer` / `Scope`、リソース管理、並行性、timeout、retry / `Schedule`、`Stream`、`Schema` ごとの対応は [EffectTS → MoonBit パターン集](PATTERNS.md) にまとめている。
+
+Effect の一部を MoonBit の小さな高階関数として補う実装と、その適用範囲は [Effect 的 utility を MoonBit で定義する](UTILITIES.md) にまとめている。
 
 ## 比較するユースケース
 
@@ -123,10 +125,14 @@ pub fn invite_user(
 | --- | --- | --- |
 | エラーの契約 | `Effect<A, E, R>` の `E`、`Data.TaggedError` | `-> A raise ErrorType`、`suberror` |
 | 直列合成 | `Effect.gen` と各 `yield*` | 通常の関数呼び出し |
-| 依存 | `Context.Tag` と `provide` / `Layer` | レコードまたは引数 |
+| 依存の要求 | `Context.Tag` | レコードまたは引数 |
+| 依存の構築と寿命 | `Layer` / `Scope` | composition root、`defer`、`TaskGroup` |
 | 実行境界 | `Effect.runPromise` など | `main` から通常呼び出し |
 | エラー回復 | `catchTag` 等の combinator | `try ... catch` |
-| リトライ・タイムアウト・スコープ | Effect ランタイムの主要機能 | ライブラリと実行環境ごとに設計 |
+| リトライ方針 | `Schedule` と `retry` | `retry` / `retry_if` / `@async.retry` |
+| 複数値の非同期処理 | `Stream` | 有限列は `Array` / `Iter`、継続的なものは queue + task group |
+| 実行時データ契約 | `Schema` | 境界ごとの decoder と `raise` |
+| タイムアウト・並行性 | Effect ランタイムの主要機能 | `moonbitlang/async` と task group |
 
 つまり、TS で「`Promise` と `throw` だけでは、失敗と依存を型で追えない」ために Effect を採用している箇所は、MoonBit では言語の `raise` がかなり肩代わりする。反対に、Effect を採用している理由がフォーク・キャンセル・リトライ・リソース安全性・観測性なら、MoonBit に移すだけでは同じ性質を得られない。
 

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "moon test && pnpm run test:effect",
+    "test": "moon test --target native && pnpm run test:effect",
     "test:effect": "tsx --test examples/effect/*.test.ts",
     "typecheck": "tsc --noEmit"
   },

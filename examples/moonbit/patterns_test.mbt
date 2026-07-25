@@ -16,19 +16,6 @@ test "catch で特定のエラーだけを回復する" {
 }
 
 ///|
-test "Result は成功と失敗を第一級の値にする" {
-  match double_positive_result(3) {
-    Ok(value) => assert_eq(value, 6)
-    Err(_) => fail("成功を期待した")
-  }
-
-  match double_positive_result(-3) {
-    Err(NonPositive(value)) => assert_eq(value, -6)
-    _ => fail("NonPositive を期待した")
-  }
-}
-
-///|
 test "Array.map は raise? を通じて失敗を伝播できる" {
   assert_eq(double_all([1, 2, 3]), [2, 4, 6])
 }

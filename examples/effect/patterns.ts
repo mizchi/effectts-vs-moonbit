@@ -21,8 +21,6 @@ export const doublePositive = (value: number): Effect.Effect<number, PatternErro
 export const doubleOrZero = (value: number): Effect.Effect<number> =>
   doublePositive(value).pipe(Effect.catchTag("NonPositive", () => Effect.succeed(0)))
 
-export const doublePositiveEither = (value: number) => doublePositive(value).pipe(Effect.either)
-
 export const doubleAll = (values: ReadonlyArray<number>) => Effect.forEach(values, doublePositive)
 
 export const withResource = <A, E, R>(

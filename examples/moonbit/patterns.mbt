@@ -25,14 +25,6 @@ pub fn double_or_zero(value : Int) -> Int raise PatternError {
 }
 
 ///|
-/// `Effect.either` のように、成功・失敗を値として保持する。
-pub fn double_positive_result(value : Int) -> Result[Int, PatternError] {
-  Ok(double_positive(value)) catch {
-    error => Err(error)
-  }
-}
-
-///|
 /// `Effect.forEach` に対応する、失敗を伝播できる配列変換。
 pub fn double_all(values : Array[Int]) -> Array[Int] raise PatternError {
   values.map(value => double_positive(value))
