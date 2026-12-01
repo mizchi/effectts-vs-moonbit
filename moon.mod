@@ -1,6 +1,6 @@
 name = "mizchi/effectts-vs-moonbit"
 
-version = "0.1.0"
+version = "0.1.1"
 
 description = "Runnable MoonBit example for the EffectTS vs MoonBit comparison"
 
