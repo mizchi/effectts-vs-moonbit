@@ -9,5 +9,5 @@ readme = "README.md"
 source = "examples/moonbit"
 
 import {
-  "moonbitlang/async@0.20.3",
+  "moonbitlang/async@0.22.11",
 }
